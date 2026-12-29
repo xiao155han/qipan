@@ -1,11 +1,13 @@
 # 棋盘（qipan）
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 一个零第三方依赖的本地棋类对弈 Web 应用：**五子棋、中国象棋、军棋（明棋 / 暗棋）、围棋**。
 打开浏览器就能和内置 AI 下棋，也可以让两个 AI 自己对局。纯 Python 标准库 + 原生 JavaScript / Canvas，没有构建步骤，数据只存在本机。
 
 - 运行环境：Python 3.10+（在 Python 3.12 上测试）
 - 核心服务：**零第三方 Python 依赖**
-- 许可：[MIT](LICENSE)
+- 许可：[MITNC-1.0（MIT + NO CLAUDE）](LICENSE)（源码可用，非 OSI 开源）
 
 ![中国象棋](docs/screenshots/xiangqi.png)
 
@@ -300,7 +302,9 @@ qipan/
 
 ## 许可与第三方代码
 
-本项目以 [MIT License](LICENSE) 发布。
+本项目以 **MITNC-1.0（MIT + NO CLAUDE）** 发布，全文见 [LICENSE](LICENSE)。许可正文来自 [the-shop/mitnc](https://github.com/the-shop/mitnc) 的 MITNC-1.0（Copyright 已改为本项目权利人）。
+
+对普通个人、团队和公司，它保留 MIT 式的使用、修改、分发与商用自由；**Anthropic 及其关联方、Claude / Claude Code / ClaudeBot 等排除方不获得任何授权**，也不得抓取、训练、评测或使用本项目。因此它属于 source-available 许可，不是 OSI 认证的开源许可证。
 
 - 所有棋类规则与 AI 都在本仓库内用 Python 标准库自行实现。
 - **不包含、也不依赖任何第三方棋类引擎**；没有打包任何第三方二进制或 GPL 代码。
@@ -317,4 +321,5 @@ An AstrBot plugin in `astrbot_plugin/` exposes the board as LLM tools, and plain
 tests live under `tests/`.
 
 Note: in Junqi hidden mode the AI still reads the true board, so the mode is not
-information-fair. No third-party chess engine is bundled. MIT licensed.
+information-fair. No third-party chess engine is bundled. Source-available under
+MITNC-1.0 (MIT + NO CLAUDE); not OSI open source.
