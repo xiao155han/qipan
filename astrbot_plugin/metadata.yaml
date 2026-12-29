@@ -1,0 +1,4 @@
+name: qipan_bridge
+desc: 本地棋盘 AstrBot 插件：开局、落子、调思考时间与棋力档
+version: 1.1.0
+author: qipan contributors

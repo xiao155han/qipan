@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>棋盘 · 本地棋类对弈</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>棋盘</h1>
+    <p class="sub" id="sub">你执黑先手 · AI 执白</p>
+  </header>
+
+  <nav class="quick" id="quick">
+    <button class="chip" data-game="gomoku">五子棋</button>
+    <button class="chip" data-game="xiangqi">象棋</button>
+    <button class="chip" data-game="junqi">军棋</button>
+    <button class="chip" data-game="go">围棋</button>
+    <button class="chip" data-game="junqi" data-hidden="1">军棋·暗棋</button>
+    <button class="chip" data-game="gomoku" data-auto="1">双AI·五子棋</button>
+    <button class="chip" data-game="xiangqi" data-auto="1">双AI·象棋</button>
+    <button class="chip" data-game="go" data-auto="1">双AI·围棋</button>
+    <span class="spacer"></span>
+    <button class="chip ghost" id="againBtn" title="用当前棋种和设置重开一盘">再来一盘</button>
+  </nav>
+
+  <div class="stage">
+    <canvas id="board" width="640" height="640"></canvas>
+    <div class="thinking" id="thinking" hidden>
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <em>AI 正在思考……</em>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="row">
+      <label for="game">棋种</label>
+      <select id="game"></select>
+      <select id="size" hidden>
+        <option value="19" selected>19 路（标准）</option>
+        <option value="13">13 路</option>
+        <option value="9">9 路</option>
+      </select>
+      <button id="newBtn" class="primary">新开一盘</button>
+    </div>
+    <div class="row">
+      <label for="think">思考时间</label>
+      <input id="think" type="range" min="200" max="20000" step="100" value="1500">
+      <output id="thinkOut">1.5 秒</output>
+    </div>
+    <div class="row" id="styleRow">
+      <label for="style">棋力档</label>
+      <select id="style">
+        <option value="normal">标准（越给时间越强）</option>
+        <option value="casual">休闲档（固定强度）</option>
+      </select>
+      <span class="meta">休闲档不看思考时间，还会偶尔随手下一手</span>
+    </div>
+    <div class="row" id="hiddenRow" hidden>
+      <label for="hidden">军棋暗棋</label>
+      <input id="hidden" type="checkbox" style="width:18px;height:18px;accent-color:#d8b166">
+      <span class="meta">勾上就看不见 AI 的子，碰一次才翻面</span>
+    </div>
+    <div class="row status">
+      <span id="status">准备中…</span>
+      <span class="spacer"></span>
+      <span id="meta" class="meta"></span>
+    </div>
+    <div class="row">
+      <button id="undoBtn" class="ghost" disabled>悔一步（自己）</button>
+      <button id="passBtn" class="ghost" hidden>停一手</button>
+      <button id="pauseBtn" class="ghost" hidden>暂停</button>
+      <button id="resignBtn" class="ghost">认输</button>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

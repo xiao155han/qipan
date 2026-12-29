@@ -1,0 +1,6 @@
+{
+  "server": "http://127.0.0.1:8770",
+  "think_ms": 1500,
+  "pace_ms": 7000,
+  "style": "normal"
+}

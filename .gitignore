@@ -1,0 +1,26 @@
+# 对局记录与本机运行数据（不要提交）
+data/
+astrbot_plugin/state.json
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# 环境变量与日志
+.env
+.env.*
+*.log
+
+# 操作系统 / 编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
